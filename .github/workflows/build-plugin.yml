@@ -1,0 +1,35 @@
+name: Build FurniFlow v3 (NBC 2016) Plugin
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build-gha:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 8 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Build FurniFlow.gha
+        run: dotnet build AutoFurnitureLayout/AutoFurnitureLayout.csproj -c Release
+
+      - name: Package Ready-to-Send Folder for Akshada
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path "Send_To_Akshada" | Out-Null
+          Copy-Item "AutoFurnitureLayout/bin/Release/net7.0-windows/FurniFlow.gha" "Send_To_Akshada/"
+          Copy-Item "installer_files/DoubleClick_To_Install.bat" "Send_To_Akshada/"
+          Copy-Item "installer_files/For_Akshada_How_To_Use.txt" "Send_To_Akshada/"
+
+      - name: Upload Send_To_Akshada Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Send_To_Akshada
+          path: Send_To_Akshada/

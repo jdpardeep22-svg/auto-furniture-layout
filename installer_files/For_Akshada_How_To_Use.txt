@@ -1,0 +1,27 @@
+=================================================================
+  FurniFlow v3.0 — Indian Standard (NBC 2016) Residential Planner
+=================================================================
+
+INSTALL (10 Seconds):
+1. Extract this ZIP folder.
+2. Double-click "DoubleClick_To_Install.bat".
+3. Close and reopen Rhino + Grasshopper.
+4. Search "FurniFlow" on the canvas (or Architecture -> FurniFlow).
+
+INDIAN STANDARDS BUILT IN (NBC 2016 Part 3):
+- Habitable Room (Living / Master Bed): Min 9.5 sq.m, Width >= 2.4m, Door >= 0.9-1.0m
+- Secondary Habitable Room (Bedroom 2 / Dining / Study): Min 7.5 sq.m, Width >= 2.1m
+- Kitchen: Min 5.0 sq.m, Width >= 1.8m, Door >= 0.8m, Aisle 1.05-1.20m, L-shaped return
+- Combined Bathroom + WC: Min 2.8 sq.m, Width >= 1.2m, Door >= 0.75m, Wet-Dry zoning
+- Window Daylight & Ventilation: Checks NBC 1/10th floor-area rule (>= 1.0 sq.m habitable,
+  >= 0.37 sq.m bathroom), auto-proposes exterior windows if none wired, and enforces:
+    * Tall units (Wardrobes, TV Consoles, Bookshelves, Fridges) NEVER block windows.
+    * Bed headboards prefer solid walls with side daylight.
+    * Study desks & kitchen sinks actively prefer window walls for natural daylight.
+- 2D CAD Openings Output ("Openings"): Draws door swing arcs & window glazing lines!
+- NBC Compliance Output ("Compliance"): Prints a live room-by-room PASS/CHECK audit.
+
+MANUAL OVERRIDES (Optional "Overrides" Panel Input):
+Type any of these keywords into a Panel wired to "Overrides":
+  KingBed | QueenBed | SingleBed | NoDesk | NoDining | AddDining |
+  LKitchen | Tub | Shower | 4Seater | 6Seater | 8Seater
