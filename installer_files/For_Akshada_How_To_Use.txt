@@ -1,0 +1,42 @@
+=========================================================================
+  FurniFlow v4.1 — Audited Residential & Commercial Automation Suite
+=========================================================================
+
+INSTALL (10 Seconds):
+1. Close Rhino (and Revit if open).
+2. Right-click the ZIP -> Extract All.
+3. Double-click "DoubleClick_To_Install.bat".
+   (If you use Rhino 7 or Rhino.Inside.Revit 2024 in .NET Framework 4.8 mode,
+    double-click "Install_Net48_For_Revit2024_Or_Rhino7.bat" instead.)
+4. Open Rhino + Grasshopper -> Architecture -> FurniFlow (4 custom icons!).
+
+-------------------------------------------------------------------------
+4 COMPONENTS IN ARCHITECTURE -> FURNIFLOW
+-------------------------------------------------------------------------
+1. FurniFlow CAD Reader (FF_CAD):
+   - Reads .DWG / .DXF / .3DM files OR the currently open Rhino floor plan (leave FilePath blank).
+   - Works on BOTH closed room polygons AND raw open AutoCAD wall lines (auto-reconstructs rooms!).
+   - Pairs rooms with Text / TextDot room labels, clusters multi-line door/window blocks,
+     detects 90-deg CAD door swing arcs, and ignores baked FF_* layers.
+
+2. FurniFlow Options (FF_Opt):
+   - Wire simple Number Sliders (integers OR decimals!) to switch furniture typologies live:
+     * SofaType:     0=Auto, 1=L-Sofa, 2=3+2 Sofa, 3=3+1+1 Sofa, 4=U-Sofa, 5=Compact
+     * BedType:      0=Auto, 1=King, 2=Queen, 3=Single, 4=Twin Beds
+     * DiningType:   0=Auto, 1=4P Rect, 2=6P Rect, 3=8P Rect, 4=Round 4P, 5=Round 6P
+     * KitchenType:  0=Auto, 1=Straight, 2=L-Shape, 3=Parallel, 4=Island
+     * OfficeType:   0=Auto, 1=Bench Pods, 2=Linear Rows, 3=Executive Cabin
+     * MeetingType:  0=Auto, 1=Boardroom, 2=Oval, 3=U-Shape
+     * LibraryType:  0=Auto, 1=Stacks+Reading, 2=Reading Hall, 3=Archive Stacks
+     * AuditType:    0=Auto, 1=Center Aisle, 2=Twin Side Aisles, 3=Classroom Tables
+     * WardrobeBath: 0=Auto, 1=Sliding Wardrobe, 2=Bathtub, 3=Shower, 4=Multi-Stall
+
+3. FurniFlow (Main NBC 2016 Residential + Commercial Engine):
+   - Supports 16 room types (Bedroom, Master Bedroom, Living, Dining, Kitchen, Study, Bathroom,
+     Balcony, Office, Manager Cabin, Meeting Room, Reception, Library, Auditorium, Pantry,
+     Commercial Toilet) + templates (1BHK, 2BHK, 3BHK, OfficeFloor, Institution).
+   - Smart Unit Auto-Fix: even if Rhino is in Millimeters and you type 5 x 4 meter sliders,
+     it auto-detects meters so you never get a blank viewport!
+
+4. FurniFlow Export & Bake (FF_Exp):
+   - Live counted BOQ schedule + one-click Excel CSV & Revit JSON export + layered Rhino baker.
